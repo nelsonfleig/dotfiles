@@ -29,7 +29,8 @@ vim.keymap.set('n', '<leader>qq', '<cmd>qa<cr>', { desc = 'Quit All' })
 vim.keymap.set('n', 'Q', '<nop>')
 
 -- Ctrl-hjkl moves between nvim splits; at the edge it hands off to the
--- surrounding multiplexer (tmux via vim-tmux-navigator, or the Herdr app).
+-- surrounding multiplexer (tmux via vim-tmux-navigator, the herdr TUI, or the
+-- Herdr app), checked innermost first.
 vim.g.tmux_navigator_no_mappings = 1
 
 local function navigate(wincmd, direction, tmux_cmd)
@@ -39,7 +40,12 @@ local function navigate(wincmd, direction, tmux_cmd)
     end
     local before = vim.fn.winnr()
     vim.cmd('wincmd ' .. wincmd)
-    if vim.fn.winnr() == before and vim.env.HC_TERMINAL_ID and vim.fn.executable('herdr-app') == 1 then
+    if vim.fn.winnr() ~= before then
+      return
+    end
+    if vim.env.HERDR_ENV == '1' and vim.fn.executable('herdr') == 1 then
+      vim.system({ 'herdr', 'pane', 'focus', '--current', '--direction', direction })
+    elseif vim.env.HC_TERMINAL_ID and vim.fn.executable('herdr-app') == 1 then
       vim.system({ 'herdr-app', 'do', 'pane.go', '--direction', direction })
     end
   end

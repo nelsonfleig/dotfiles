@@ -1,0 +1,110 @@
+# herdr TUI config. Keybinds follow the Herdr app (~/.config/herdr-app) and
+# ~/.config/tmux/tmux.conf: alt-space prefix, | and - splits, vim-aware ctrl-hjkl.
+# Full reference: `herdr --default-config`. Reload: prefix+R.
+
+onboarding = false
+
+[theme]
+name = "tokyo-night"
+
+[theme.custom]
+# Let Ghostty's background and opacity show through.
+panel_bg = "reset"
+
+[ui]
+# tmux.conf's active pane border colour (tokyo-night magenta).
+accent = "#bb9af7"
+# c opens a tab straight away; C asks for a name (see the popup below).
+prompt_new_tab_name = false
+
+[ui.toast]
+delivery = "herdr"
+
+[keys]
+# Ghostty's macos-option-as-alt = left makes left-option+space send alt+space.
+prefix = "alt+space"
+
+reload_config = "prefix+shift+r"
+rename_tab = ["prefix+r", "f2"]
+rename_workspace = ["prefix+shift+w", "shift+f2"]
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+switch_workspace = "ctrl+1..9"
+previous_agent = "prefix+shift+a"
+next_agent = "prefix+a"
+move_tab_previous = "prefix+<"
+move_tab_next = "prefix+>"
+
+split_vertical = ["prefix+|", "prefix+v"]
+split_horizontal = "prefix+minus"
+
+# ctrl-hjkl moves focus (vim-nav.sh), so prefix+hjkl resizes, as in tmux.conf.
+resize_pane_left = "prefix+h"
+resize_pane_down = "prefix+j"
+resize_pane_up = "prefix+k"
+resize_pane_right = "prefix+l"
+resize_mode = "prefix+ctrl+r"
+
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "\"$HOME/.config/herdr/vim-nav.sh\" left"
+description = "focus left (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "\"$HOME/.config/herdr/vim-nav.sh\" down"
+description = "focus down (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "\"$HOME/.config/herdr/vim-nav.sh\" up"
+description = "focus up (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "\"$HOME/.config/herdr/vim-nav.sh\" right"
+description = "focus right (vim-aware)"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "popup"
+command = "printf 'New tab name: '; read -r name && herdr tab create --workspace \"$HERDR_ACTIVE_WORKSPACE_ID\" --cwd \"$HERDR_ACTIVE_PANE_CWD\" --label \"$name\" --focus >/dev/null"
+description = "new named tab"
+width = "50%"
+height = 5
+
+# A tmux in a pane (e.g. on a Roverspace) sees the prefix only via alt+a, and
+# its vim-tmux-navigator via alt+hjkl, as in tmux.conf's nested-session binds.
+[[keys.command]]
+key = "alt+a"
+type = "shell"
+command = "herdr pane send-keys \"$HERDR_ACTIVE_PANE_ID\" alt+space >/dev/null"
+description = "send prefix to the pane"
+
+[[keys.command]]
+key = "alt+h"
+type = "shell"
+command = "herdr pane send-keys \"$HERDR_ACTIVE_PANE_ID\" ctrl+h >/dev/null"
+description = "send ctrl+h to the pane"
+
+[[keys.command]]
+key = "alt+j"
+type = "shell"
+command = "herdr pane send-keys \"$HERDR_ACTIVE_PANE_ID\" ctrl+j >/dev/null"
+description = "send ctrl+j to the pane"
+
+[[keys.command]]
+key = "alt+k"
+type = "shell"
+command = "herdr pane send-keys \"$HERDR_ACTIVE_PANE_ID\" ctrl+k >/dev/null"
+description = "send ctrl+k to the pane"
+
+[[keys.command]]
+key = "alt+l"
+type = "shell"
+command = "herdr pane send-keys \"$HERDR_ACTIVE_PANE_ID\" ctrl+l >/dev/null"
+description = "send ctrl+l to the pane"

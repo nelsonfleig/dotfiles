@@ -39,7 +39,7 @@ Two consequences worth internalising:
   claude-settings.json   Desired ~/.claude/settings.json
   zshrc                  The actual zshrc — edit this, not a dot_zshrc
 dot_claude/            Claude Code config
-dot_config/            ghostty, tmux, nvim-nelson, nvim-rover, herdr-app
+dot_config/            ghostty, tmux, nvim-nelson, nvim-rover, herdr-app, herdr
 dot_gitconfig.tmpl     Templated: macOS-only sections are skipped on Linux
 dot_p10k.zsh           powerlevel10k prompt
 modify_dot_zshrc.tmpl  Script that emits ~/.zshrc
@@ -93,6 +93,12 @@ is already on disk:
   window too. Unparseable input passes through untouched.
 
 All are idempotent: applying twice changes nothing the second time.
+
+The herdr TUI (`brew install herdr`, a separate program from the Herdr app) reads
+`dot_config/herdr/config.toml`, a plain managed file. Its ctrl-hjkl run
+`vim-nav.sh`, which forwards the key when nvim is in front and otherwise moves
+focus. `nvim-nelson`'s keymaps call `herdr pane focus` at a split edge when
+`HERDR_ENV=1`.
 
 ### Two clones, and which one chezmoi actually reads
 
