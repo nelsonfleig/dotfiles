@@ -77,6 +77,14 @@ description = "new named tab"
 width = "50%"
 height = 5
 
+[[keys.command]]
+key = ["cmd+shift+m", "prefix+shift+m"]
+type = "popup"
+command = "\"$HOME/.config/herdr/machines.sh\""
+description = "Roverspaces: ssh in or wake"
+width = "60%"
+height = "40%"
+
 # A tmux in a pane (e.g. on a Roverspace) sees the prefix only via alt+a, and
 # its vim-tmux-navigator via alt+hjkl, as in tmux.conf's nested-session binds.
 [[keys.command]]

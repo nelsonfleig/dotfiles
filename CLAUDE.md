@@ -98,7 +98,8 @@ The herdr TUI (`brew install herdr`, a separate program from the Herdr app) read
 `dot_config/herdr/config.toml`, a plain managed file. Its ctrl-hjkl run
 `vim-nav.sh`, which forwards the key when nvim is in front and otherwise moves
 focus. `nvim-nelson`'s keymaps call `herdr pane focus` at a split edge when
-`HERDR_ENV=1`.
+`HERDR_ENV=1`. `machines.sh` (⌘⇧M) picks a Roverspace with fzf and ssh-es into it
+in a new tab, or only wakes it.
 
 ### Two clones, and which one chezmoi actually reads
 
